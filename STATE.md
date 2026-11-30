@@ -6,21 +6,22 @@ relays player feedback and decides the game idea, gameplay loop and rat theme. R
 `.claude/skills/roster-review/SKILL.md`.
 
 **Live:** https://jelledenmark.github.io/we-ride-at-dawn-2/ (master), /dev/ (dev). Pages deploys on
-push to either. Roster v2 (13 rats) since season 3 (2026-11-16). Season 4 (2026-11-23) runs v2
-unchanged.
+push to either. Roster v2 (13 rats) since season 3 (2026-11-16). Season 4 (2026-11-23) ran v2
+unchanged (0-1 boards most nights).
 
-**Next reset (2026-11-30, season 5): 3-copy board limit** on branch `next-season` (e21289d): at most
-3 copies of the same rat on the board; a 4th waits on the bench; validateBoard drops boards with more.
-Notes: `scripts/discord/notes/2026-11-30.json`. Ships automatically (see Ops).
+**Season 5 (2026-11-30): 3-copy board limit LIVE.** Released automatically by season-release.yml on
+Sun 2026-11-29 21:40 UTC after season 4's final round closed (221 tests, build, Pages deploy green);
+notes posted Mon 05:10 UTC. Next: measure season 5 (boards, clear days) at the next reset review
+before any economy change.
 
 ## Ops (all automatic; Claude's timed wake-ups are unreliable, don't depend on them)
 - **Nightly round:** Supabase pg_cron `league-nightly-trigger` dispatches league-nightly.yml with
   scheduled=true at 19:40 and 20:40 UTC (one lands at 21:40 Copenhagen year-round). GitHub's own
   cron entries are a late fallback; scheduled runs score 21:30-05:59 Copenhagen; a closed round is a
   no-op; fewer than 2 boards = no duel, no post. Token: Vault secret `github_pat`.
-- **Season releases:** season-release.yml, started by pg_cron (migration 2026-11-23): Sunday 21:40
-  UTC merges `next-season` after the final round closes (+ retry 22:40); Monday 05:10 UTC posts
-  `scripts/discord/notes/<season>.json` once. **Needs the 2026-11-23 SQL run once in Supabase.**
+- **Season releases:** season-release.yml, started by pg_cron (migration 2026-11-23, in place): Sunday
+  21:40 UTC merges `next-season` after the final round closes (+ retry 22:40); Monday 05:10 UTC posts
+  `scripts/discord/notes/<season>.json` once. First real release: season 5, worked end to end.
 - **Discord posts:** commit a payload to `scripts/discord/` and run "Discord post", or v2-launch.yml
   step=post (posts once, marker in `scripts/discord/sent/`).
 - **Data for reviews:** "League report" workflow (input season): last round's boards (public data)
@@ -50,7 +51,7 @@ Notes: `scripts/discord/notes/2026-11-30.json`. Ships automatically (see Ops).
   in the budget sim). Watch after the copy limit.
 
 ## Branches
-- `next-season`: season 5 copy limit (above).
+- `next-season`: empty until the next season change (released 2026-11-29).
 - `wt/v3`: roster v3 candidate on the bg engine (targeting roles), docs/v3-review.md. Healthier
   matchups, fights half as long, replay can't show targeting yet, 14 queue tests to port.
   Recommendation: rework first. Does not fix the mono-rat wall on its own.
@@ -64,6 +65,5 @@ Notes: `scripts/discord/notes/2026-11-30.json`. Ships automatically (see Ops).
   art missing.
 
 ## To do
-- Run the 2026-11-23 season-release SQL in Supabase (Jesper).
 - Update the design page to roster v2 (+ copy limit after 11-30).
 - The night -1/0/+1 attack shift is per slot (Jesper: keep). App has no test setup.

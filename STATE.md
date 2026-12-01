@@ -8,8 +8,9 @@ relays player feedback and decides the game idea, gameplay loop and rat theme. R
 **RETIRED 2026-12-01.** No players since season 3 (0-1 boards a night in seasons 4-5). Successor:
 RattyGame (repo JelleDenmark/RattyGame), which reuses this repo's art and ops patterns.
 Stopped: Claude daily check and monthly review (deleted); league-nightly, season-release and
-feedback-to-issues workflows (disabled in GitHub, re-enable to revive); Supabase pg_cron jobs via
-supabase/migrations/2026-12-01-retire-wrad2-cron.sql. Kept: the live site (to be redirected to
+feedback-to-issues workflows (disabled in GitHub, re-enable to revive); Supabase pg_cron jobs
+(removed by Jesper 2026-12-01 with supabase/migrations/2026-12-01-retire-wrad2-cron.sql). Farewell
+posted in #wrad (scripts/discord/farewell.json). Kept: the live site (to be redirected to
 RattyGame once that is live, as WRAD1 was), deploy and CI, the Supabase keep-alive (the project and
 WRAD1's discord-feedback edge function are shared), all data.
 

@@ -11,8 +11,9 @@ Stopped: Claude daily check and monthly review (deleted); league-nightly, season
 feedback-to-issues workflows (disabled in GitHub, re-enable to revive); Supabase pg_cron jobs
 (removed by Jesper 2026-12-01 with supabase/migrations/2026-12-01-retire-wrad2-cron.sql). Farewell
 posted in #wrad (scripts/discord/farewell.json). Kept: the live site (to be redirected to
-RattyGame once that is live, as WRAD1 was), deploy and CI, the Supabase keep-alive (the project and
-WRAD1's discord-feedback edge function are shared), all data.
+RattyGame once that is live, as WRAD1 was), deploy and CI, all data. Supabase keep-alive disabled
+2026-12-07 (Jesper): the free project will pause after about a week idle; restore it from the
+Supabase dashboard if the data or WRAD1's #wrad feedback panel is ever needed. RattyGame does not use it.
 
 **Live:** https://jelledenmark.github.io/we-ride-at-dawn-2/ (master), /dev/ (dev). Pages deploys on
 push to either. Roster v2 (13 rats) since season 3 (2026-11-16). Season 4 (2026-11-23) ran v2
